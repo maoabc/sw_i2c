@@ -1,6 +1,7 @@
 #ifndef _SW_I2C_H_
 #define _SW_I2C_H_
 
+#include <stddef.h>
 #include <stdint.h>
 
 #define TRUE 1
@@ -25,12 +26,12 @@ typedef enum {
     HAL_IO_OPT_SET_SCL_OUTPUT,
     HAL_IO_OPT_GET_SDA_LEVEL,
     HAL_IO_OPT_GET_SCL_LEVEL,
-} hal_io_opt_e;
+} hal_io_opt;
 
 typedef struct sw_i2c_s {
     int (*hal_init)(void);
 
-    int (*hal_io_ctl)(hal_io_opt_e opt, void *arg);
+    int (*hal_io_ctl)(hal_io_opt opt);
 
     void (*hal_delay_us)(uint32_t us);
 } sw_i2c_t;
